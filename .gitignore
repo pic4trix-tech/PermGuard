@@ -9,4 +9,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
+*.jks
+*.keystore
+keystore.properties
 GUIA_PUBLICACION_GRATIS.md

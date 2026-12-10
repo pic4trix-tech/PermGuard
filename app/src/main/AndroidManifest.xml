@@ -32,12 +32,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Servicio Privilegiado que ejecuta Shizuku bajo UID shell/root -->
-        <service
-            android:name=".PrivilegedService"
-            android:exported="true"
-            android:process=":privileged" />
-
         <!-- Proveedor requerido por la API de Shizuku -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
