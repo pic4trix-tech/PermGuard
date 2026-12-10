@@ -61,4 +61,4 @@ Requisitos: Android Studio / JDK 17+, Android SDK.
 
 ## 📄 Licencia y Apoyo
 
-Proyecto independiente de código abierto. Si te ayuda a proteger tu privacidad, deja una ⭐ en el repositorio.
+Publicado bajo licencia **GNU General Public License v3.0 (GPLv3)** — consulta el archivo [LICENSE](LICENSE). Si te ayuda a proteger tu privacidad, deja una ⭐ en el repositorio.
