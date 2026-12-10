@@ -1,0 +1,10 @@
+PermGuard is a free, open-source Android privacy guardian designed to stop background tracking by automatically revoking sensitive runtime permissions (Location, Camera, Microphone, Contacts, and Call Logs) when apps are no longer in the foreground.
+
+Key Features:
+- Silent Shizuku Mode (No Root): Uses Shizuku (pm revoke/grant under shell UID) to revoke or restore permissions instantly without opening system Settings.
+- Background Sensor Audit: A periodic WorkManager job (every 15 minutes) checks dumpsys appops and foreground state to detect inactive apps accessing GPS, camera, or microphone, revokes access, and alerts you locally.
+- Mock Location Camouflage: Injects decoy coordinates via Android Mock Location (requires selecting PermGuard as mock location app in Developer Options) for apps that refuse to function without GPS.
+- Whitelist Protection: Mark trusted apps (e.g. Maps, messaging) so they are never auto-revoked.
+- Assistant Mode (Without Shizuku): Lists apps holding dangerous permissions and opens their system permission settings in one tap.
+
+100% offline, zero ads, zero trackers, GNU GPLv3.

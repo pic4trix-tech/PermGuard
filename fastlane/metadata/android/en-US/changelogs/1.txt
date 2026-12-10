@@ -1,0 +1,5 @@
+Initial public release (v1.0.0):
+- Shizuku UserService integration for silent permission revocation/restoration
+- Periodic 15-minute WorkManager background audit using AppOps
+- Mock Location camouflage presets
+- Whitelist support and Material 3 Jetpack Compose UI

@@ -1,0 +1,1 @@
+Auto-revoke background location, camera & mic permissions via Shizuku
