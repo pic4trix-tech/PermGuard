@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PermGuard · Control Real de Privacidad Android con Shizuku</title>
+  <meta name="description" content="Revoca permisos de ubicación, cámara y micrófono automáticamente en segundo plano con Shizuku. Sin root. Código abierto." />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: #0b1120;
+      --surface-2: #11192e;
+      --border: rgba(56, 189, 248, 0.22);
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 20% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 15%, rgba(16, 185, 129, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 36px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span {
+      color: var(--emerald);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      text-align: center;
+      padding: 24px 0 40px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.12;
+      margin: 0 auto 16px;
+      max-width: 760px;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #03150e;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .meta-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 28px;
+    }
+    .section-box h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .step {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .step h4 {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .transparency {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 14px;
+    }
+    .transparency strong { color: var(--amber); }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">🛡️ Perm<span>Guard</span></div>
+      <div class="nav-links">
+        <a href="#funciones">Funciones</a>
+        <a href="#instalacion">Cómo usar</a>
+        <a href="https://github.com/pic4trix-tech/PermGuard" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <img src="permguard_banner.jpg" alt="PermGuard Shield" style="width:100%;max-width:680px;border-radius:20px;border:1px solid rgba(16,185,129,0.28);box-shadow:0 20px 50px rgba(0,0,0,0.65);margin-bottom:24px;" />
+      <br />
+      <div class="pill">Android 8+ · Shizuku · Sin Root · Gratis</div>
+      <h1>Corta el espionaje en segundo plano de tus apps</h1>
+      <p>
+        PermGuard audita qué aplicaciones acceden a tu GPS, cámara o micrófono cuando no las estás usando y revoca sus permisos automáticamente mediante Shizuku.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/pic4trix-tech/PermGuard/releases/latest" target="_blank" rel="noopener">
+          ⬇ Descargar PermGuard APK
+        </a>
+        <a class="btn btn-secondary" href="https://buy.stripe.com/aFa3cu4JGggk2ENfuibbG01" target="_blank" rel="noopener">
+          💛 Donar (USD / MXN)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/pic4trix-tech/PermGuard" target="_blank" rel="noopener">
+          Código fuente
+        </a>
+      </div>
+      <div class="meta-note">Sin anuncios · Sin rastreadores · <a href="https://buy.stripe.com/cNi8wO5NK9RWenv4PEbbG02" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;">Donar en MXN</a></div>
+    </section>
+
+    <section id="funciones" class="grid">
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Revocación automática (Shizuku)</h3>
+        <p>Usa <code>pm revoke</code> bajo UID shell/ADB para quitar Ubicación, Cámara, Micrófono, Contactos y Llamadas con un toque o cada 15 minutos con WorkManager.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🚨</div>
+        <h3>Detector AppOps en vivo</h3>
+        <p>Consulta <code>dumpsys appops</code> y la app en primer plano para detectar si una app inactiva encendió sensores y neutralizarla al instante con notificación.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🎭</div>
+        <h3>Modo Camuflaje GPS</h3>
+        <p>Inyecta coordenadas señuelo (Polo Norte, Punto Nemo, Sahara, Tokio, Berlín) mediante Mock Location para apps que bloquean su uso sin GPS.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📡</div>
+        <h3>Perfil de rastreadores</h3>
+        <p>Muestra los dominios de telemetría y publicidad conocidos asociados a apps populares para entender por qué conviene limitar sus permisos.</p>
+      </article>
+    </section>
+
+    <section id="instalacion" class="section-box">
+      <h2>Cómo ponerlo en marcha en 3 minutos</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">Paso 1</div>
+          <h4>Instala PermGuard APK</h4>
+          <p>Descarga el APK desde GitHub Releases e instálalo en tu Android (sin necesidad de root).</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Paso 2</div>
+          <h4>Activa Shizuku (Opcional)</h4>
+          <p>Para revocación silenciosa y automática, inicia Shizuku vía Depuración inalámbrica y pulsa <em>Autorizar</em> en PermGuard.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">Paso 3</div>
+          <h4>Protege tu Lista Blanca</h4>
+          <p>Marca con el escudo 🛡️ las apps de confianza (ej. Maps o WhatsApp) y deja que PermGuard vigile el resto.</p>
+        </div>
+      </div>
+
+      <div class="transparency">
+        <strong>Nota técnica transparente:</strong> El Modo Camuflaje GPS requiere activar PermGuard como <em>App de ubicación simulada</em> en Opciones de Desarrollador de Android. Si prefieres no usar Shizuku, el modo Asistente te lleva directo a los ajustes de permisos de cada app con un toque.
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Desarrollado de forma independiente · Código abierto en <a href="https://github.com/pic4trix-tech/PermGuard">GitHub</a> ·
+        <a href="https://github.com/pic4trix-tech/PermGuard/releases" target="_blank" rel="noopener">Descargas</a> ·
+        <a href="https://buy.stripe.com/aFa3cu4JGggk2ENfuibbG01" target="_blank" rel="noopener">Apoyar con Stripe</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
